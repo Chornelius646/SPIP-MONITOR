@@ -12,157 +12,89 @@ import {
 
 /* ---------------------------------------------------------------
    PALET & TOKEN VISUAL
-   Navy kelembagaan + emas sebagai aksen otoritas, di atas kertas
-   krem hangat — dijaga tetap "audit report", bukan dashboard SaaS.
 ----------------------------------------------------------------*/
 const C = {
-  bg: "#F6F3EC",
-  surface: "#FFFFFF",
-  navy: "#152A4A",
-  navySoft: "#2B3F60",
-  gold: "#B0812C",
-  goldSoft: "#E8CD8E",
-  ink: "#1E2433",
-  slate: "#636B78",
-  line: "#E6E1D4",
-  danger: "#AC4430",
-  dangerBg: "#F6E7E2",
-  success: "#3C7A52",
-  successBg: "#E7F1E9",
-  warn: "#B0812C",
-  warnBg: "#F5EAD3",
+  bg: "#F6F3EC", surface: "#FFFFFF", navy: "#152A4A", navySoft: "#2B3F60",
+  gold: "#B0812C", goldSoft: "#E8CD8E", ink: "#1E2433", slate: "#636B78",
+  line: "#E6E1D4", danger: "#AC4430", dangerBg: "#F6E7E2", success: "#3C7A52",
+  successBg: "#E7F1E9", warn: "#B0812C", warnBg: "#F5EAD3",
 };
-
 const SERIF = "'Iowan Old Style','Palatino Linotype',Georgia,serif";
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
-
-/* ---------------------------------------------------------------
-   UNSUR SPIP — PP 60/2008 (mengacu kerangka COSO), skala maturitas
-   BPKP 0–5. Target minimal ditetapkan Level 3 (Terdefinisi = >=3.0)
-----------------------------------------------------------------*/
 const TARGET = 3.0;
 
+/* ---------------------------------------------------------------
+   25 SUBUNSUR SPIP (PP 60/2008) dengan IKU spesifik per subunsur.
+   Kode & nama mengikuti Kertas Kerja Penilaian Maturitas SPIP (BPKP).
+----------------------------------------------------------------*/
 const UNSUR = [
   {
-    id: "lp",
-    kode: "1",
-    nama: "Lingkungan Pengendalian",
+    id: "1", kode: "1", nama: "Lingkungan Pengendalian",
     sub: [
-      "Penegakan integritas & nilai etika",
-      "Komitmen terhadap kompetensi",
-      "Kepemimpinan yang kondusif",
-      "Struktur organisasi sesuai kebutuhan",
-      "Pendelegasian wewenang & tanggung jawab",
-      "Kebijakan SDM yang sehat",
-      "Peran APIP yang efektif",
-      "Hubungan kerja yang baik dgn instansi terkait",
-    ],
-    iku: [
-      "Skor maturitas unsur ≥ 3,0 (Terdefinisi)",
-      "Pegawai memahami & menandatangani pakta integritas 100%",
-      "Jabatan terisi sesuai peta jabatan & kompetensi ≥ 90%",
-    ],
-    sebab: [
-      "Belum optimalnya penegakan kode etik dan aturan perilaku pegawai",
-      "Struktur organisasi belum sepenuhnya sesuai kebutuhan dan beban kerja",
-      "Pengisian jabatan belum berbasis kompetensi secara konsisten",
-      "Peran APIP dalam pembinaan belum berjalan efektif",
-    ],
-    rekomendasi: [
-      "Melakukan sosialisasi dan penegakan kode etik secara berkala",
-      "Melakukan evaluasi dan penataan struktur organisasi",
-      "Menerapkan analisis kompetensi dalam mutasi/promosi jabatan",
-      "Meningkatkan kapasitas dan independensi APIP",
+      { kode: "1.1", nama: "Penegakan Integritas dan Nilai Etika", iku: "Pakta integritas ditandatangani 100% pegawai; penegakan kode etik konsisten di seluruh unit kerja" },
+      { kode: "1.2", nama: "Komitmen terhadap Kompetensi", iku: "Standar kompetensi jabatan tersedia dan menjadi dasar pengisian/promosi jabatan" },
+      { kode: "1.3", nama: "Kepemimpinan yang Kondusif", iku: "Pimpinan terlibat aktif dalam pengambilan keputusan berbasis risiko dan evaluasi berkala" },
+      { kode: "1.4", nama: "Struktur Organisasi Sesuai Kebutuhan", iku: "Struktur organisasi dievaluasi dan disesuaikan dengan beban kerja secara berkala" },
+      { kode: "1.5", nama: "Pendelegasian Wewenang dan Tanggung Jawab", iku: "SK pendelegasian wewenang tersedia, terkini, dan dipahami seluruh pegawai" },
+      { kode: "1.6", nama: "Kebijakan Pembinaan SDM", iku: "Kebijakan rekrutmen, promosi, dan pengembangan SDM diterapkan konsisten" },
+      { kode: "1.7", nama: "Perwujudan Peran APIP yang Efektif", iku: "APIP memberikan keyakinan memadai dan menjadi mitra strategis manajemen risiko" },
+      { kode: "1.8", nama: "Hubungan Kerja dengan Instansi Terkait", iku: "Mekanisme koordinasi lintas instansi terdokumentasi dan berjalan efektif" },
     ],
   },
   {
-    id: "pr",
-    kode: "2",
-    nama: "Penilaian Risiko",
-    sub: ["Identifikasi risiko", "Analisis risiko"],
-    iku: [
-      "Skor maturitas unsur ≥ 3,0 (Terdefinisi)",
-      "Register risiko tersedia & dimutakhirkan 100% OPD/tahun",
-      "Tujuan & sasaran strategis dirumuskan terukur (SMART) 100%",
-    ],
-    sebab: [
-      "Register risiko belum disusun atau tidak dimutakhirkan",
-      "Penetapan tujuan dan sasaran instansi belum terukur (SMART)",
-      "Identifikasi risiko belum melibatkan seluruh unit kerja",
-    ],
-    rekomendasi: [
-      "Menyusun dan memutakhirkan register risiko setiap tahun",
-      "Merumuskan tujuan/sasaran yang spesifik dan terukur",
-      "Melibatkan seluruh pemilik risiko dalam FGD penilaian risiko",
-    ],
-  },
-  {
-    id: "kp",
-    kode: "3",
-    nama: "Kegiatan Pengendalian",
+    id: "2", kode: "2", nama: "Penilaian Risiko",
     sub: [
-      "Reviu kinerja", "Pembinaan SDM", "Pengendalian SI",
-      "Pengendalian fisik aset", "Penetapan & reviu indikator",
-      "Pemisahan fungsi", "Otorisasi transaksi", "Pencatatan akurat & tepat waktu",
-      "Pembatasan akses sumber daya", "Akuntabilitas sumber daya", "Dokumentasi SPI",
-    ],
-    iku: [
-      "Skor maturitas unsur ≥ 3,0 (Terdefinisi)",
-      "SOP tersedia & diterapkan untuk proses bisnis utama 100%",
-      "Pemisahan fungsi diterapkan pada seluruh proses transaksi keuangan",
-    ],
-    sebab: [
-      "SOP belum tersedia untuk seluruh proses bisnis utama",
-      "Pemisahan fungsi (segregation of duties) belum diterapkan konsisten",
-      "Reviu atas kinerja belum dilakukan secara berkala",
-    ],
-    rekomendasi: [
-      "Menyusun/memperbarui SOP untuk seluruh proses bisnis kunci",
-      "Menegakkan pemisahan fungsi pada proses transaksi keuangan",
-      "Melaksanakan reviu kinerja berkala dan mendokumentasikannya",
+      { kode: "2.1", nama: "Identifikasi Risiko", iku: "Register risiko tersusun dan mencakup seluruh tujuan strategis dan operasional" },
+      { kode: "2.2", nama: "Analisis Risiko", iku: "Analisis level risiko (kemungkinan x dampak) dilakukan dan menjadi dasar RTP" },
     ],
   },
   {
-    id: "ik",
-    kode: "4",
-    nama: "Informasi & Komunikasi",
-    sub: ["Sistem informasi manajemen", "Sistem komunikasi internal & eksternal"],
-    iku: [
-      "Skor maturitas unsur ≥ 3,0 (Terdefinisi)",
-      "SIM pelaporan kinerja/keuangan berjalan & data akurat ≥ 90%",
-      "Kanal pengaduan/aspirasi tersedia & ditindaklanjuti 100%",
-    ],
-    sebab: [
-      "Sistem informasi belum terintegrasi dan data belum real-time",
-      "Saluran pengaduan/komunikasi internal-eksternal belum optimal",
-    ],
-    rekomendasi: [
-      "Mengintegrasikan sistem informasi pelaporan kinerja/keuangan",
-      "Mengoptimalkan kanal pengaduan dan sosialisasi informasi publik",
+    id: "3", kode: "3", nama: "Kegiatan Pengendalian",
+    sub: [
+      { kode: "3.1", nama: "Reviu atas Kinerja Instansi Pemerintah", iku: "Reviu kinerja dilakukan berkala dan hasilnya ditindaklanjuti" },
+      { kode: "3.2", nama: "Pembinaan Sumber Daya Manusia", iku: "Program pengembangan kompetensi pegawai dilaksanakan sesuai kebutuhan" },
+      { kode: "3.3", nama: "Pengendalian atas Pengelolaan Sistem Informasi", iku: "Pengendalian akses dan keamanan sistem informasi diterapkan" },
+      { kode: "3.4", nama: "Pengendalian Fisik atas Aset", iku: "Aset diinventarisasi, diberi label, dan diamankan secara memadai" },
+      { kode: "3.5", nama: "Penetapan dan Reviu Indikator Kinerja", iku: "Indikator kinerja relevan, terukur, dan direviu secara berkala" },
+      { kode: "3.6", nama: "Pemisahan Fungsi", iku: "Fungsi otorisasi, pencatatan, dan penyimpanan aset dipisahkan" },
+      { kode: "3.7", nama: "Otorisasi atas Transaksi dan Kejadian Penting", iku: "Transaksi penting diotorisasi pejabat berwenang sesuai SOP" },
+      { kode: "3.8", nama: "Pencatatan yang Akurat dan Tepat Waktu", iku: "Transaksi dan kejadian dicatat akurat dan tepat waktu dalam sistem" },
+      { kode: "3.9", nama: "Pembatasan Akses atas Sumber Daya", iku: "Akses terhadap sumber daya dan pencatatannya dibatasi sesuai kewenangan" },
+      { kode: "3.10", nama: "Akuntabilitas terhadap Sumber Daya", iku: "Pertanggungjawaban penggunaan sumber daya terdokumentasi rapi" },
+      { kode: "3.11", nama: "Dokumentasi yang Baik atas SPI", iku: "Kebijakan dan prosedur SPI didokumentasikan dan mudah diakses" },
     ],
   },
   {
-    id: "pm",
-    kode: "5",
-    nama: "Pemantauan Pengendalian Intern",
-    sub: ["Pemantauan berkelanjutan", "Evaluasi terpisah", "Tindak lanjut rekomendasi"],
-    iku: [
-      "Skor maturitas unsur ≥ 3,0 (Terdefinisi)",
-      "Tindak lanjut rekomendasi APIP/BPK selesai tepat waktu ≥ 85%",
-      "Evaluasi terpisah (audit internal) dilaksanakan minimal 1x/tahun",
+    id: "4", kode: "4", nama: "Informasi dan Komunikasi",
+    sub: [
+      { kode: "4.1", nama: "Informasi yang Relevan", iku: "Informasi kinerja/keuangan relevan, akurat, dan tersedia tepat waktu" },
+      { kode: "4.2", nama: "Komunikasi yang Efektif", iku: "Saluran komunikasi internal-eksternal berjalan efektif dan responsif" },
     ],
-    sebab: [
-      "Pemantauan berkelanjutan atas pengendalian belum terdokumentasi",
-      "Tindak lanjut rekomendasi APIP/BPK belum tuntas tepat waktu",
-      "Evaluasi terpisah (audit internal) belum dilakukan berkala",
-    ],
-    rekomendasi: [
-      "Mendokumentasikan hasil pemantauan berkelanjutan secara rutin",
-      "Mempercepat penyelesaian tindak lanjut rekomendasi hasil audit",
-      "Melaksanakan evaluasi terpisah secara periodik",
+  },
+  {
+    id: "5", kode: "5", nama: "Pemantauan",
+    sub: [
+      { kode: "5.1", nama: "Pemantauan Berkelanjutan", iku: "Pemantauan rutin atas pengendalian intern terdokumentasi" },
+      { kode: "5.2", nama: "Evaluasi Terpisah", iku: "Evaluasi terpisah/audit internal dilaksanakan minimal 1x per tahun" },
     ],
   },
 ];
+const ALL_SUBUNSUR = UNSUR.flatMap((u) => u.sub.map((s) => ({ ...s, unsurId: u.id, unsurNama: u.nama })));
+
+function sebabFor(sub) {
+  return [
+    `Implementasi kebijakan terkait "${sub.nama}" belum diterapkan secara konsisten di seluruh unit kerja`,
+    `Kebijakan/SOP mengenai "${sub.nama}" belum sepenuhnya memadai atau belum dimutakhirkan`,
+    `Pemantauan dan evaluasi atas pelaksanaan "${sub.nama}" belum dilakukan secara berkala`,
+  ];
+}
+function rekomendasiFor(sub) {
+  return [
+    `Memperkuat penerapan "${sub.nama}" melalui kebijakan, sosialisasi, dan monitoring berkala`,
+    `Menyusun/memutakhirkan SOP terkait "${sub.nama}" dan memastikan diterapkan konsisten`,
+    `Melaksanakan evaluasi berkala atas "${sub.nama}" dan menindaklanjuti hasilnya`,
+  ];
+}
 
 const LEVELS = [
   { max: 1.0, label: "Belum Ada", level: 0, color: "#8C2E22" },
@@ -174,53 +106,57 @@ const LEVELS = [
 ];
 const levelOf = (v) => LEVELS.find((l) => v < l.max) || LEVELS[LEVELS.length - 1];
 
-/* ------------------------------ DATA CONTOH (dapat diganti / impor) ------------------------------ */
-const SEED_OPD = [
-  { id: 1, nama: "Dinas Kesehatan", skor: { lp: 3.2, pr: 2.1, kp: 3.4, ik: 3.6, pm: 2.6 }, tl: { selesai: 14, total: 22 } },
-  { id: 2, nama: "Dinas PU & Penataan Ruang", skor: { lp: 2.8, pr: 2.4, kp: 2.6, ik: 2.9, pm: 2.2 }, tl: { selesai: 9, total: 20 } },
-  { id: 3, nama: "BPKAD", skor: { lp: 3.6, pr: 3.3, kp: 3.7, ik: 3.9, pm: 3.5 }, tl: { selesai: 18, total: 19 } },
-  { id: 4, nama: "Dinas Pendidikan & Kebudayaan", skor: { lp: 3.0, pr: 2.6, kp: 2.9, ik: 3.1, pm: 2.4 }, tl: { selesai: 11, total: 24 } },
-  { id: 5, nama: "Dinas Sosial", skor: { lp: 2.5, pr: 1.9, kp: 2.3, ik: 2.7, pm: 1.8 }, tl: { selesai: 6, total: 18 } },
-];
+/* ------------------------------ DATA CONTOH (hasil ekstraksi KK 3.1) ------------------------------ */
+const SEED_SUBUNSUR = {
+  "Dinas Pendidikan": {"1.1":3.0,"1.2":4.0,"1.3":1.25,"1.4":3.0,"1.5":3.0,"1.6":1.33,"1.7":1.0,"1.8":2.0,"2.1":1.0,"2.2":3.33,"3.1":3.0,"3.2":3.0,"3.3":3.0,"3.4":3.0,"3.5":3.0,"3.6":3.0,"3.7":3.0,"3.8":3.0,"3.9":3.0,"3.10":3.0,"3.11":3.0,"4.1":2.25,"4.2":3.0,"5.1":1.0,"5.2":1.0},
+  "Dinas Kesehatan": {"1.1":3.0,"1.2":1.0,"1.3":2.0,"1.4":3.0,"1.5":3.0,"1.6":2.33,"1.7":3.0,"1.8":1.0,"2.1":3.0,"2.2":2.8,"3.1":3.0,"3.2":3.0,"3.3":3.0,"3.4":3.0,"3.5":3.0,"3.6":3.0,"3.7":3.0,"3.8":3.0,"3.9":3.0,"3.10":3.0,"3.11":3.0,"4.1":3.0,"4.2":3.0,"5.1":3.0,"5.2":3.0},
+  "Dinas Bina Marga dan Penataan Ruang": {"1.1":3.0,"1.2":3.0,"1.3":2.0,"1.4":3.0,"1.5":3.0,"1.6":1.5,"1.7":2.0,"1.8":1.0,"2.1":2.0,"2.2":1.67,"3.1":2.0,"3.4":4.0,"3.6":3.0},
+  "Dinas Cipta Karya dan Sumberdaya Air": {"1.1":4.0,"1.2":2.0,"1.3":1.75,"1.4":3.0,"1.5":1.0,"1.6":2.33,"1.7":2.0,"1.8":1.5,"2.1":3.0,"2.2":2.0,"3.1":1.0,"3.2":2.0,"3.3":2.0,"3.4":3.0,"3.5":2.0,"3.6":2.0,"3.7":1.0,"3.8":3.0,"3.9":3.0,"3.10":3.0,"3.11":3.0,"4.1":3.0,"4.2":2.0,"5.1":2.0,"5.2":1.5},
+  "Dinas Sosial": {"1.1":1.0,"1.2":1.0,"1.3":1.0,"1.4":1.0,"1.5":1.0,"1.6":1.0,"1.7":1.0,"1.8":1.0,"2.1":1.0,"2.2":1.0,"3.1":1.0,"3.2":1.0,"3.3":1.0,"3.4":3.0,"3.5":1.0,"3.6":1.0,"3.7":1.0,"3.8":1.0,"3.9":1.0,"3.10":1.0,"3.11":1.0,"4.1":1.0,"4.2":1.0,"5.1":1.0,"5.2":1.0},
+  "Dinas Kelautan dan Perikanan": {"1.1":5.0,"1.2":3.0,"1.3":5.0,"1.4":2.0,"1.5":3.0,"1.6":4.0,"1.7":3.0,"1.8":4.5,"2.1":3.33,"2.2":4.4,"3.1":4.0,"3.2":5.0,"3.3":5.0,"3.4":4.0,"3.5":5.0,"3.6":5.0,"3.7":5.0,"3.8":5.0,"3.9":5.0,"3.10":5.0,"3.11":5.0,"4.1":4.5,"4.2":5.0,"5.1":3.67,"5.2":1.5},
+  "Bappeda": {"1.1":3.0,"1.2":3.0,"1.3":1.5,"1.4":3.0,"1.5":3.0,"1.6":2.0,"1.7":1.0,"1.8":1.0,"2.1":1.0,"2.2":1.0,"3.1":1.0,"3.2":1.0,"3.3":1.0,"3.4":1.0,"3.5":1.0,"3.6":1.0,"3.7":1.0,"3.8":1.0,"3.9":1.0,"3.10":1.0,"3.11":1.0,"4.1":1.0,"4.2":1.0,"5.1":1.0,"5.2":1.0},
+  "BPKAD": {"1.1":3.0,"1.2":3.0,"1.3":3.0,"1.4":3.0,"1.5":3.0,"1.6":2.0,"1.7":1.0,"1.8":2.0,"2.1":3.0,"2.2":2.4,"3.1":3.0,"3.2":3.0,"3.3":3.0,"3.4":3.0,"3.5":3.0,"3.6":3.0,"3.7":3.0,"3.8":3.0,"3.9":3.0,"3.10":3.0,"3.11":3.0,"4.1":2.0,"4.2":3.0,"5.1":3.0,"5.2":3.0},
+  "Inspektorat": {"1.1":3.0,"1.2":3.0,"1.3":2.75,"1.4":3.0,"1.5":3.0,"1.6":3.33,"1.7":3.0,"1.8":1.0,"2.1":3.0,"2.2":3.0,"3.1":3.0,"3.2":3.0,"3.3":3.0,"3.4":3.0,"3.5":3.0,"3.6":3.0,"3.7":3.0,"3.8":3.0,"3.9":3.0,"3.10":3.0,"3.11":3.0,"4.1":3.0,"4.2":3.0,"5.1":3.0,"5.2":3.0},
+};
+const SEED_TL = {
+  "Dinas Pendidikan": { selesai: 14, total: 22 }, "Dinas Kesehatan": { selesai: 14, total: 22 },
+  "Dinas Bina Marga dan Penataan Ruang": { selesai: 9, total: 20 }, "Dinas Cipta Karya dan Sumberdaya Air": { selesai: 10, total: 20 },
+  "Dinas Sosial": { selesai: 6, total: 18 }, "Dinas Kelautan dan Perikanan": { selesai: 18, total: 19 },
+  "Bappeda": { selesai: 7, total: 20 }, "BPKAD": { selesai: 18, total: 19 }, "Inspektorat": { selesai: 12, total: 15 },
+};
+const SEED_OPD = Object.keys(SEED_SUBUNSUR).map((nama, i) => ({
+  id: i + 1, nama, skor: SEED_SUBUNSUR[nama], tl: SEED_TL[nama] || { selesai: 0, total: 1 },
+}));
 
-function overall(o) {
-  const v = Object.values(o.skor);
-  return v.reduce((a, b) => a + b, 0) / v.length;
+/* ------------------------------ HELPERS ------------------------------ */
+function subunsurScore(opd, kode) {
+  const v = opd.skor[kode];
+  return typeof v === "number" ? v : null;
 }
-
-function gapText(unsur, skor) {
+function unsurScore(opd, unsur) {
+  const vals = unsur.sub.map((s) => subunsurScore(opd, s.kode)).filter((v) => v !== null);
+  if (!vals.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+function overall(opd) {
+  const vals = UNSUR.map((u) => unsurScore(opd, u)).filter((v) => v !== null);
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+function gapText(sub, skor) {
   const gap = +(TARGET - skor).toFixed(2);
   if (gap <= 0) return null;
-  const n = Math.min(unsur.sebab.length, Math.max(1, Math.ceil(gap * 2)));
-  return {
-    gap,
-    sebab: unsur.sebab.slice(0, n),
-    rekomendasi: unsur.rekomendasi.slice(0, n),
-  };
+  const n = Math.min(3, Math.max(1, Math.ceil(gap * 1.3)));
+  return { gap, sebab: sebabFor(sub).slice(0, n), rekomendasi: rekomendasiFor(sub).slice(0, n) };
 }
 
 /* ------------------------------------- UI ATOMS ------------------------------------- */
 function Badge({ level }) {
   return (
-    <span
-      style={{
-        background: level.color + "1c",
-        color: level.color,
-        border: `1px solid ${level.color}55`,
-        fontFamily: SANS,
-        fontSize: 11,
-        fontWeight: 700,
-        letterSpacing: 0.3,
-        padding: "3px 8px",
-        borderRadius: 999,
-        whiteSpace: "nowrap",
-      }}
-    >
+    <span style={{ background: level.color + "1c", color: level.color, border: `1px solid ${level.color}55`, fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: 0.3, padding: "3px 8px", borderRadius: 999, whiteSpace: "nowrap" }}>
       Lv.{level.level} · {level.label}
     </span>
   );
 }
-
 function ScoreBar({ value, target = TARGET }) {
   const lvl = levelOf(value);
   const pct = Math.min(100, (value / 5) * 100);
@@ -232,7 +168,6 @@ function ScoreBar({ value, target = TARGET }) {
     </div>
   );
 }
-
 function SectionTitle({ eyebrow, title }) {
   return (
     <div style={{ marginBottom: 12 }}>
@@ -241,6 +176,64 @@ function SectionTitle({ eyebrow, title }) {
     </div>
   );
 }
+
+/* ------------------------------------- SUBUNSUR ROW (reusable) ------------------------------------- */
+function SubunsurRow({ sub, score, onAdjust }) {
+  const [open, setOpen] = useState(false);
+  if (score === null) {
+    return (
+      <div style={{ background: C.surface, border: `1px dashed ${C.line}`, borderRadius: 10, padding: 10, marginBottom: 8, fontFamily: SANS, fontSize: 12, color: C.slate }}>
+        <b>{sub.kode}</b> {sub.nama} — belum dinilai
+      </div>
+    );
+  }
+  const lvl = levelOf(score);
+  const gap = gapText(sub, score);
+  return (
+    <div style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 10, marginBottom: 8, overflow: "hidden" }}>
+      <button onClick={() => setOpen((v) => !v)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", padding: 10, display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: SANS, fontSize: 12.5, fontWeight: 600, color: C.ink }}>{sub.kode} {sub.nama}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
+            <span style={{ fontFamily: SERIF, fontSize: 14, color: C.navy }}>{score.toFixed(2)}</span>
+            <Badge level={lvl} />
+            {onAdjust && (
+              <span style={{ marginLeft: "auto", display: "flex", gap: 6 }} onClick={(e) => e.stopPropagation()}>
+                <button onClick={() => onAdjust(-0.1)} style={btnCircle}><Minus size={11} /></button>
+                <button onClick={() => onAdjust(0.1)} style={btnCircle}><Plus size={11} /></button>
+              </span>
+            )}
+          </div>
+        </div>
+        {open ? <ChevronDown size={16} color={C.slate} /> : <ChevronRight size={16} color={C.slate} />}
+      </button>
+      {open && (
+        <div style={{ padding: "0 10px 12px" }}>
+          <ScoreBar value={score} />
+          <div style={{ fontFamily: SANS, fontSize: 11.5, color: C.slate, marginTop: 8 }}>
+            <b style={{ color: C.gold }}>IKU:</b> {sub.iku}
+          </div>
+          {gap && (
+            <div style={{ marginTop: 10, background: C.dangerBg, border: `1px solid ${C.danger}33`, borderRadius: 8, padding: 10 }}>
+              <div style={{ display: "flex", gap: 6, alignItems: "center", fontFamily: SANS, fontWeight: 700, fontSize: 11.5, color: C.danger }}>
+                <AlertTriangle size={12} /> Kesenjangan {gap.gap.toFixed(2)} poin
+              </div>
+              <div style={{ fontFamily: SANS, fontSize: 11, color: C.ink, marginTop: 6, fontWeight: 700 }}>Sebab:</div>
+              <ul style={{ margin: "3px 0 0", paddingLeft: 16, fontFamily: SANS, fontSize: 11, color: C.ink, lineHeight: 1.55 }}>
+                {gap.sebab.map((s, i) => <li key={i}>{s}</li>)}
+              </ul>
+              <div style={{ fontFamily: SANS, fontSize: 11, color: C.ink, marginTop: 6, fontWeight: 700 }}>Rekomendasi:</div>
+              <ul style={{ margin: "3px 0 0", paddingLeft: 16, fontFamily: SANS, fontSize: 11, color: C.ink, lineHeight: 1.55 }}>
+                {gap.rekomendasi.map((s, i) => <li key={i}>{s}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+const btnCircle = { width: 22, height: 22, borderRadius: "50%", border: `1px solid ${C.line}`, background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: C.navy };
 
 /* ------------------------------------- TABS ------------------------------------- */
 function Ringkasan({ opdList }) {
@@ -254,7 +247,6 @@ function Ringkasan({ opdList }) {
   return (
     <div>
       <SectionTitle eyebrow="Semester I · 2026" title="Ringkasan Maturitas SPIP" />
-
       <div style={{ background: C.navy, borderRadius: 14, padding: "18px 18px", color: "#fff", marginBottom: 14 }}>
         <div style={{ fontFamily: SANS, fontSize: 11, color: C.goldSoft, letterSpacing: 1, textTransform: "uppercase" }}>Rata-rata Perangkat Daerah</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 4 }}>
@@ -263,7 +255,6 @@ function Ringkasan({ opdList }) {
         </div>
         <div style={{ marginTop: 8 }}><Badge level={lvl} /></div>
       </div>
-
       <div style={{ display: "flex", gap: 10, marginBottom: 16 }}>
         <div style={{ flex: 1, background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: 12 }}>
           <div style={{ fontFamily: SANS, fontSize: 11, color: C.slate }}>OPD dinilai</div>
@@ -274,7 +265,6 @@ function Ringkasan({ opdList }) {
           <div style={{ fontFamily: SERIF, fontSize: 24, color: C.danger }}>{belumTarget}</div>
         </div>
       </div>
-
       <div style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: "14px 8px 6px" }}>
         <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: C.navy, padding: "0 8px 8px" }}>Skor Maturitas per Perangkat Daerah</div>
         <ResponsiveContainer width="100%" height={opdList.length * 40 + 20}>
@@ -284,9 +274,7 @@ function Ringkasan({ opdList }) {
             <YAxis type="category" dataKey="nama" width={110} tick={{ fontSize: 10.5, fill: C.ink }} axisLine={{ stroke: C.line }} />
             <Tooltip formatter={(v) => [v, "Skor"]} contentStyle={{ fontSize: 12, fontFamily: SANS, borderRadius: 8 }} />
             <Bar dataKey="skor" radius={[0, 6, 6, 0]} barSize={16}>
-              {chartData.map((d, i) => (
-                <Cell key={i} fill={levelOf(d.skor).color} />
-              ))}
+              {chartData.map((d, i) => <Cell key={i} fill={levelOf(d.skor).color} />)}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
@@ -302,66 +290,36 @@ function UnsurTab({ opdList }) {
   const [open, setOpen] = useState(null);
   return (
     <div>
-      <SectionTitle eyebrow="PP 60/2008" title="5 Unsur SPIP & IKU" />
+      <SectionTitle eyebrow="PP 60/2008" title="5 Unsur & 25 Subunsur SPIP" />
       {UNSUR.map((u) => {
-        const avgSkor = opdList.reduce((a, o) => a + o.skor[u.id], 0) / opdList.length;
+        const perOpdScores = opdList.map((o) => unsurScore(o, u)).filter((v) => v !== null);
+        const avgSkor = perOpdScores.length ? perOpdScores.reduce((a, b) => a + b, 0) / perOpdScores.length : 0;
         const lvl = levelOf(avgSkor);
-        const gap = gapText(u, avgSkor);
         const isOpen = open === u.id;
         return (
           <div key={u.id} style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, marginBottom: 10, overflow: "hidden" }}>
-            <button
-              onClick={() => setOpen(isOpen ? null : u.id)}
-              style={{ width: "100%", textAlign: "left", background: "none", border: "none", padding: 14, display: "flex", gap: 10, alignItems: "center", cursor: "pointer" }}
-            >
-              <div style={{ width: 30, height: 30, borderRadius: 8, background: C.navy, color: C.goldSoft, fontFamily: SERIF, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                {u.kode}
-              </div>
+            <button onClick={() => setOpen(isOpen ? null : u.id)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", padding: 14, display: "flex", gap: 10, alignItems: "center", cursor: "pointer" }}>
+              <div style={{ width: 30, height: 30, borderRadius: 8, background: C.navy, color: C.goldSoft, fontFamily: SERIF, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{u.kode}</div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 13.5, color: C.ink }}>{u.nama}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4 }}>
                   <span style={{ fontFamily: SERIF, fontSize: 15, color: C.navy }}>{avgSkor.toFixed(2)}</span>
                   <Badge level={lvl} />
+                  <span style={{ fontFamily: SANS, fontSize: 10.5, color: C.slate }}>{u.sub.length} subunsur</span>
                 </div>
               </div>
               {isOpen ? <ChevronDown size={18} color={C.slate} /> : <ChevronRight size={18} color={C.slate} />}
             </button>
-
             {isOpen && (
               <div style={{ padding: "0 14px 16px", borderTop: `1px solid ${C.line}` }}>
-                <ScoreBar value={avgSkor} />
-                <div style={{ marginTop: 14 }}>
-                  <div style={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: 0.5 }}>Sub-unsur</div>
-                  <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontFamily: SANS, fontSize: 12.5, color: C.slate, lineHeight: 1.7 }}>
-                    {u.sub.map((s, i) => <li key={i}>{s}</li>)}
-                  </ul>
+                <div style={{ marginTop: 12, fontFamily: SANS, fontSize: 11, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 8 }}>
+                  Rincian subunsur (rata-rata seluruh OPD)
                 </div>
-                <div style={{ marginTop: 12 }}>
-                  <div style={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: 0.5 }}>Indikator Kinerja Utama</div>
-                  <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontFamily: SANS, fontSize: 12.5, color: C.ink, lineHeight: 1.7 }}>
-                    {u.iku.map((s, i) => <li key={i}>{s}</li>)}
-                  </ul>
-                </div>
-
-                {gap ? (
-                  <div style={{ marginTop: 14, background: C.dangerBg, border: `1px solid ${C.danger}33`, borderRadius: 10, padding: 12 }}>
-                    <div style={{ display: "flex", gap: 6, alignItems: "center", fontFamily: SANS, fontWeight: 700, fontSize: 12, color: C.danger }}>
-                      <AlertTriangle size={14} /> Analisis Ketidakcapaian — kesenjangan {gap.gap.toFixed(2)} poin
-                    </div>
-                    <div style={{ fontFamily: SANS, fontSize: 12, color: C.ink, marginTop: 8, fontWeight: 700 }}>Kemungkinan sebab:</div>
-                    <ul style={{ margin: "4px 0 0", paddingLeft: 18, fontFamily: SANS, fontSize: 12, color: C.ink, lineHeight: 1.6 }}>
-                      {gap.sebab.map((s, i) => <li key={i}>{s}</li>)}
-                    </ul>
-                    <div style={{ fontFamily: SANS, fontSize: 12, color: C.ink, marginTop: 8, fontWeight: 700 }}>Rekomendasi:</div>
-                    <ul style={{ margin: "4px 0 0", paddingLeft: 18, fontFamily: SANS, fontSize: 12, color: C.ink, lineHeight: 1.6 }}>
-                      {gap.rekomendasi.map((s, i) => <li key={i}>{s}</li>)}
-                    </ul>
-                  </div>
-                ) : (
-                  <div style={{ marginTop: 14, background: C.successBg, border: `1px solid ${C.success}33`, borderRadius: 10, padding: 10, display: "flex", gap: 6, alignItems: "center", fontFamily: SANS, fontSize: 12, color: C.success, fontWeight: 700 }}>
-                    <CheckCircle2 size={14} /> Target unsur ini tercapai secara rata-rata provinsi
-                  </div>
-                )}
+                {u.sub.map((s) => {
+                  const vals = opdList.map((o) => subunsurScore(o, s.kode)).filter((v) => v !== null);
+                  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+                  return <SubunsurRow key={s.kode} sub={s} score={avg} />;
+                })}
               </div>
             )}
           </div>
@@ -372,23 +330,22 @@ function UnsurTab({ opdList }) {
 }
 
 function OpdDetail({ opd, onBack, onChange }) {
-  const radarData = UNSUR.map((u) => ({ unsur: u.kode, nilai: opd.skor[u.id], target: TARGET, full: u.nama }));
+  const radarData = UNSUR.map((u) => ({ unsur: u.kode, nilai: unsurScore(opd, u) || 0, target: TARGET }));
   const ov = overall(opd);
   const lvl = levelOf(ov);
   const tlPct = Math.round((opd.tl.selesai / opd.tl.total) * 100);
+  const [openUnsur, setOpenUnsur] = useState(null);
 
   return (
     <div>
       <button onClick={onBack} style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none", color: C.navy, fontFamily: SANS, fontSize: 13, fontWeight: 700, padding: 0, marginBottom: 12, cursor: "pointer" }}>
         <ArrowLeft size={16} /> Kembali
       </button>
-
       <div style={{ fontFamily: SERIF, fontSize: 21, color: C.navy }}>{opd.nama}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, marginBottom: 14 }}>
         <span style={{ fontFamily: SERIF, fontSize: 22, color: C.ink }}>{ov.toFixed(2)}</span>
         <Badge level={lvl} />
       </div>
-
       <div style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: 8 }}>
         <ResponsiveContainer width="100%" height={230}>
           <RadarChart data={radarData} outerRadius="72%">
@@ -400,59 +357,61 @@ function OpdDetail({ opd, onBack, onChange }) {
           </RadarChart>
         </ResponsiveContainer>
       </div>
-
       <div style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: 14, marginTop: 12 }}>
         <div style={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: C.navy, marginBottom: 8 }}>Tindak Lanjut Rekomendasi APIP/BPK</div>
         <div style={{ fontFamily: SANS, fontSize: 12, color: C.slate }}>{opd.tl.selesai} dari {opd.tl.total} rekomendasi selesai ({tlPct}%)</div>
         <ScoreBar value={(tlPct / 100) * 5} target={4.25} />
       </div>
-
       <div style={{ marginTop: 16 }}>
         <div style={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, color: C.gold, textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 8 }}>
-          Skor per unsur & penyesuaian manual
+          Skor per unsur & subunsur (bisa disesuaikan manual)
         </div>
-        {UNSUR.map((u) => (
-          <div key={u.id} style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 10, padding: 10, marginBottom: 8 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ fontFamily: SANS, fontSize: 12.5, color: C.ink, fontWeight: 600 }}>{u.kode}. {u.nama}</div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <button onClick={() => onChange(u.id, -0.1)} style={btnCircle}><Minus size={12} /></button>
-                <span style={{ fontFamily: SERIF, fontSize: 15, width: 34, textAlign: "center", color: C.navy }}>{opd.skor[u.id].toFixed(1)}</span>
-                <button onClick={() => onChange(u.id, 0.1)} style={btnCircle}><Plus size={12} /></button>
-              </div>
+        {UNSUR.map((u) => {
+          const us = unsurScore(opd, u);
+          const isOpen = openUnsur === u.id;
+          return (
+            <div key={u.id} style={{ background: C.surface, border: `1px solid ${C.line}`, borderRadius: 10, marginBottom: 8, overflow: "hidden" }}>
+              <button onClick={() => setOpenUnsur(isOpen ? null : u.id)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", padding: 10, display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                <div style={{ flex: 1, fontFamily: SANS, fontSize: 12.5, color: C.ink, fontWeight: 700 }}>{u.kode}. {u.nama}</div>
+                <span style={{ fontFamily: SERIF, fontSize: 15, color: C.navy }}>{us !== null ? us.toFixed(2) : "-"}</span>
+                {isOpen ? <ChevronDown size={16} color={C.slate} /> : <ChevronRight size={16} color={C.slate} />}
+              </button>
+              {isOpen && (
+                <div style={{ padding: "0 10px 10px" }}>
+                  {u.sub.map((s) => {
+                    const score = subunsurScore(opd, s.kode);
+                    return (
+                      <SubunsurRow
+                        key={s.kode} sub={s} score={score}
+                        onAdjust={(delta) => onChange(s.kode, delta, score)}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
-            <ScoreBar value={opd.skor[u.id]} />
-            {gapText(u, opd.skor[u.id]) && (
-              <div style={{ fontFamily: SANS, fontSize: 11.5, color: C.danger, marginTop: 6 }}>
-                Sebab utama: {gapText(u, opd.skor[u.id]).sebab[0]}
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
-const btnCircle = { width: 22, height: 22, borderRadius: "50%", border: `1px solid ${C.line}`, background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: C.navy };
 
 function DataTab({ opdList, setOpdList }) {
   const [selected, setSelected] = useState(null);
-
-  const changeScore = (opdId, unsurId, delta) => {
+  const changeScore = (opdId, kode, delta, current) => {
     setOpdList((list) =>
       list.map((o) =>
         o.id === opdId
-          ? { ...o, skor: { ...o.skor, [unsurId]: Math.max(0, Math.min(5, +(o.skor[unsurId] + delta).toFixed(1))) } }
+          ? { ...o, skor: { ...o.skor, [kode]: Math.max(0, Math.min(5, +((current ?? 0) + delta).toFixed(1))) } }
           : o
       )
     );
   };
-
   if (selected) {
     const opd = opdList.find((o) => o.id === selected);
-    return <OpdDetail opd={opd} onBack={() => setSelected(null)} onChange={(unsurId, delta) => changeScore(opd.id, unsurId, delta)} />;
+    return <OpdDetail opd={opd} onBack={() => setSelected(null)} onChange={(kode, delta, current) => changeScore(opd.id, kode, delta, current)} />;
   }
-
   return (
     <div>
       <SectionTitle eyebrow="Objek Pemeriksaan" title="Perangkat Daerah" />
@@ -460,11 +419,7 @@ function DataTab({ opdList, setOpdList }) {
         const ov = overall(o);
         const lvl = levelOf(ov);
         return (
-          <button
-            key={o.id}
-            onClick={() => setSelected(o.id)}
-            style={{ width: "100%", textAlign: "left", background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: 14, marginBottom: 9, display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}
-          >
+          <button key={o.id} onClick={() => setSelected(o.id)} style={{ width: "100%", textAlign: "left", background: C.surface, border: `1px solid ${C.line}`, borderRadius: 12, padding: 14, marginBottom: 9, display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
             <div style={{ width: 38, height: 38, borderRadius: 9, background: C.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <Building2 size={17} color={C.navy} />
             </div>
@@ -483,7 +438,7 @@ function DataTab({ opdList, setOpdList }) {
   );
 }
 
-/* --- ekstrak Sheet ID + gid dari berbagai bentuk input (URL penuh atau ID mentah) --- */
+/* --- ekstrak Sheet ID + gid --- */
 function parseSheetRef(input) {
   const trimmed = input.trim();
   const idMatch = trimmed.match(/\/d\/([a-zA-Z0-9-_]+)/);
@@ -493,28 +448,39 @@ function parseSheetRef(input) {
   if (!id) return null;
   return { id, gid };
 }
-
+const SUBUNSUR_CODES = ALL_SUBUNSUR.map((s) => s.kode);
 function csvToOpd(csvText) {
   const data = Papa.parse(csvText.trim(), { skipEmptyLines: true }).data;
-  const rows = data.slice(1); // baris pertama = header
+  const header = data[0].map((h) => h.trim());
+  const rows = data.slice(1);
   return rows
     .filter((r) => r[0])
-    .map((r, i) => ({
-      id: Date.now() + i,
-      nama: r[0],
-      skor: { lp: +r[1] || 0, pr: +r[2] || 0, kp: +r[3] || 0, ik: +r[4] || 0, pm: +r[5] || 0 },
-      tl: { selesai: +r[6] || 0, total: +r[7] || 1 },
-    }));
+    .map((r, i) => {
+      const skor = {};
+      SUBUNSUR_CODES.forEach((code) => {
+        const idx = header.indexOf(code);
+        if (idx >= 0 && r[idx] !== undefined && r[idx] !== "") skor[code] = +r[idx];
+      });
+      const tlIdxSelesai = header.indexOf("TL_Selesai");
+      const tlIdxTotal = header.indexOf("TL_Total");
+      return {
+        id: Date.now() + i,
+        nama: r[0],
+        skor,
+        tl: { selesai: tlIdxSelesai >= 0 ? +r[tlIdxSelesai] || 0 : 0, total: tlIdxTotal >= 0 ? +r[tlIdxTotal] || 1 : 1 },
+      };
+    });
 }
 
 function ImporTab({ setOpdList }) {
   const [sheetInput, setSheetInput] = useState("");
   const [connected, setConnected] = useState(false);
   const [autoRefresh, setAutoRefresh] = useState(true);
-  const [status, setStatus] = useState(null); // {type, text}
+  const [status, setStatus] = useState(null);
   const [lastSync, setLastSync] = useState(null);
   const [manualText, setManualText] = useState("");
   const [showManual, setShowManual] = useState(false);
+  const [showFormat, setShowFormat] = useState(false);
   const refInfo = useRef(null);
 
   const sync = async (ref) => {
@@ -533,39 +499,26 @@ function ImporTab({ setOpdList }) {
       setStatus({ type: "ok", text: `Tersambung — ${rows.length} OPD dimuat dari Sheet.` });
       setConnected(true);
     } catch (e) {
-      setStatus({
-        type: "err",
-        text: (e.message || "Gagal mengambil data.") + " Jika koneksi langsung diblokir oleh sandbox pratinjau ini, gunakan opsi 'Tempel data manual' di bawah, atau build aplikasi ini sebagai PWA sungguhan (lihat catatan di chat).",
-      });
+      setStatus({ type: "err", text: (e.message || "Gagal mengambil data.") + " Gunakan 'Tempel data manual' di bawah jika koneksi diblokir." });
     }
   };
-
   const sambungkan = () => {
     const ref = parseSheetRef(sheetInput);
-    if (!ref) {
-      setStatus({ type: "err", text: "Tempel URL Google Sheet atau Sheet ID yang valid." });
-      return;
-    }
+    if (!ref) { setStatus({ type: "err", text: "Tempel URL Google Sheet atau Sheet ID yang valid." }); return; }
     refInfo.current = ref;
     sync(ref);
   };
-
   useEffect(() => {
     if (!connected || !autoRefresh) return;
-    const id = setInterval(() => sync(), 60000); // tarik ulang tiap 60 detik
+    const id = setInterval(() => sync(), 60000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connected, autoRefresh]);
 
   const prosesManual = () => {
     try {
-      const lines = manualText.trim().split("\n").filter(Boolean);
-      const rows = lines.map((line, idx) => {
-        const p = line.split(/[;,\t]/).map((s) => s.trim());
-        if (p.length < 6) throw new Error(`Baris ${idx + 1} kolomnya kurang dari 6`);
-        const [nama, lp, pr, kp, ik, pm, selesai = 0, total = 0] = p;
-        return { id: Date.now() + idx, nama, skor: { lp: +lp, pr: +pr, kp: +kp, ik: +ik, pm: +pm }, tl: { selesai: +selesai || 0, total: +total || 1 } };
-      });
+      const rows = csvToOpd(manualText);
+      if (!rows.length) throw new Error("Tidak ada baris valid. Pastikan baris pertama adalah header kolom.");
       setOpdList(rows);
       setStatus({ type: "ok", text: `${rows.length} baris data OPD dimuat secara manual.` });
     } catch (e) {
@@ -576,32 +529,24 @@ function ImporTab({ setOpdList }) {
   return (
     <div>
       <SectionTitle eyebrow="Sinkronisasi Data" title="Sambungkan Google Sheet" />
-
       <div style={{ fontFamily: SANS, fontSize: 12, color: C.slate, marginBottom: 10, lineHeight: 1.55 }}>
-        Buat satu Google Sheet dengan header berikut pada baris pertama, satu baris per Perangkat Daerah:
-        <div style={{ fontFamily: "monospace", fontSize: 10.5, background: C.surface, border: `1px solid ${C.line}`, borderRadius: 6, padding: "6px 8px", marginTop: 6, color: C.navy }}>
-          Nama_OPD | LP | PR | KP | IK | PM | TL_Selesai | TL_Total
-        </div>
-        Lalu bagikan sheet dengan akses <b>"Anyone with the link – Viewer"</b>, dan tempel URL/ID-nya di bawah.
+        Sheet perlu 1 kolom <b>Nama_OPD</b>, lalu satu kolom per kode subunsur (1.1 s.d. 5.2), lalu <b>TL_Selesai</b> dan <b>TL_Total</b>.
+        <button onClick={() => setShowFormat((v) => !v)} style={{ display: "block", marginTop: 4, background: "none", border: "none", padding: 0, color: C.navy, fontFamily: SANS, fontSize: 11.5, fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}>
+          {showFormat ? "Sembunyikan header lengkap" : "Lihat header kolom lengkap"}
+        </button>
+        {showFormat && (
+          <div style={{ fontFamily: "monospace", fontSize: 9.5, background: C.surface, border: `1px solid ${C.line}`, borderRadius: 6, padding: "6px 8px", marginTop: 6, color: C.navy, wordBreak: "break-all" }}>
+            Nama_OPD,{SUBUNSUR_CODES.join(",")},TL_Selesai,TL_Total
+          </div>
+        )}
       </div>
-
       <div style={{ display: "flex", gap: 8, alignItems: "center", background: C.surface, border: `1px solid ${C.line}`, borderRadius: 10, padding: "8px 10px" }}>
         <Link2 size={15} color={C.slate} />
-        <input
-          value={sheetInput}
-          onChange={(e) => setSheetInput(e.target.value)}
-          placeholder="https://docs.google.com/spreadsheets/d/…"
-          style={{ flex: 1, border: "none", outline: "none", fontFamily: SANS, fontSize: 12.5, color: C.ink }}
-        />
+        <input value={sheetInput} onChange={(e) => setSheetInput(e.target.value)} placeholder="https://docs.google.com/spreadsheets/d/…" style={{ flex: 1, border: "none", outline: "none", fontFamily: SANS, fontSize: 12.5, color: C.ink }} />
       </div>
-
-      <button
-        onClick={sambungkan}
-        style={{ marginTop: 10, width: "100%", background: C.navy, color: "#fff", border: "none", borderRadius: 10, padding: "12px 0", fontFamily: SANS, fontWeight: 700, fontSize: 13.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer" }}
-      >
+      <button onClick={sambungkan} style={{ marginTop: 10, width: "100%", background: C.navy, color: "#fff", border: "none", borderRadius: 10, padding: "12px 0", fontFamily: SANS, fontWeight: 700, fontSize: 13.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, cursor: "pointer" }}>
         <UploadCloud size={16} /> {connected ? "Sambungkan Ulang" : "Sambungkan & Tarik Data"}
       </button>
-
       {connected && (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12, background: C.successBg, border: `1px solid ${C.success}33`, borderRadius: 10, padding: "10px 12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: SANS, fontSize: 11.5, color: C.success }}>
@@ -610,43 +555,25 @@ function ImporTab({ setOpdList }) {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <button onClick={() => sync()} style={{ ...btnCircle, width: 26, height: 26 }}><RefreshCw size={13} /></button>
             <label style={{ display: "flex", alignItems: "center", gap: 4, fontFamily: SANS, fontSize: 11, color: C.ink, cursor: "pointer" }}>
-              <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} />
-              Auto tiap 60 dtk
+              <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} /> Auto tiap 60 dtk
             </label>
           </div>
         </div>
       )}
-
       {status && status.type !== "ok" && (
         <div style={{ marginTop: 10, display: "flex", gap: 8, background: status.type === "err" ? C.dangerBg : C.warnBg, border: `1px solid ${(status.type === "err" ? C.danger : C.warn)}33`, borderRadius: 10, padding: 10 }}>
           {status.type === "err" ? <CloudOff size={14} color={C.danger} style={{ flexShrink: 0, marginTop: 1 }} /> : <RefreshCw size={14} color={C.warn} style={{ flexShrink: 0, marginTop: 1 }} />}
           <span style={{ fontFamily: SANS, fontSize: 11.5, color: C.ink, lineHeight: 1.5 }}>{status.text}</span>
         </div>
       )}
-      {status && status.type === "ok" && (
-        <div style={{ marginTop: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, color: C.success }}>{status.text}</div>
-      )}
-
-      <button
-        onClick={() => setShowManual((v) => !v)}
-        style={{ marginTop: 18, background: "none", border: "none", padding: 0, fontFamily: SANS, fontSize: 11.5, color: C.slate, textDecoration: "underline", cursor: "pointer" }}
-      >
+      {status && status.type === "ok" && <div style={{ marginTop: 10, fontFamily: SANS, fontSize: 12, fontWeight: 600, color: C.success }}>{status.text}</div>}
+      <button onClick={() => setShowManual((v) => !v)} style={{ marginTop: 18, background: "none", border: "none", padding: 0, fontFamily: SANS, fontSize: 11.5, color: C.slate, textDecoration: "underline", cursor: "pointer" }}>
         {showManual ? "Sembunyikan" : "Tidak bisa tersambung? Tempel data manual"}
       </button>
-
       {showManual && (
         <div style={{ marginTop: 10 }}>
-          <textarea
-            value={manualText}
-            onChange={(e) => setManualText(e.target.value)}
-            placeholder={"Dinas Perhubungan, 2.8, 2.2, 2.9, 3.0, 2.1, 8, 20\nBadan Kepegawaian, 3.4, 3.0, 3.3, 3.5, 3.1, 15, 17"}
-            rows={5}
-            style={{ width: "100%", fontFamily: "monospace", fontSize: 12, border: `1px solid ${C.line}`, borderRadius: 10, padding: 10, resize: "vertical", boxSizing: "border-box", color: C.ink }}
-          />
-          <button
-            onClick={prosesManual}
-            style={{ marginTop: 8, width: "100%", background: C.surface, color: C.navy, border: `1px solid ${C.navy}`, borderRadius: 10, padding: "10px 0", fontFamily: SANS, fontWeight: 700, fontSize: 12.5, cursor: "pointer" }}
-          >
+          <textarea value={manualText} onChange={(e) => setManualText(e.target.value)} placeholder={"Tempel seluruh isi CSV di sini, termasuk baris header"} rows={5} style={{ width: "100%", fontFamily: "monospace", fontSize: 11, border: `1px solid ${C.line}`, borderRadius: 10, padding: 10, resize: "vertical", boxSizing: "border-box", color: C.ink }} />
+          <button onClick={prosesManual} style={{ marginTop: 8, width: "100%", background: C.surface, color: C.navy, border: `1px solid ${C.navy}`, borderRadius: 10, padding: "10px 0", fontFamily: SANS, fontWeight: 700, fontSize: 12.5, cursor: "pointer" }}>
             Proses Data Manual
           </button>
         </div>
@@ -659,42 +586,31 @@ function ImporTab({ setOpdList }) {
 export default function App() {
   const [tab, setTab] = useState("ringkasan");
   const [opdList, setOpdList] = useState(SEED_OPD);
-
   const tabs = [
     { id: "ringkasan", label: "Ringkasan", icon: LayoutDashboard },
     { id: "unsur", label: "Unsur SPIP", icon: ListChecks },
     { id: "opd", label: "Data OPD", icon: Building2 },
     { id: "impor", label: "Sinkron", icon: UploadCloud },
   ];
-
   return (
     <div style={{ background: C.bg, minHeight: "100%", fontFamily: SANS, display: "flex", justifyContent: "center" }}>
       <div style={{ width: "100%", maxWidth: 430, minHeight: 700, display: "flex", flexDirection: "column", background: C.bg }}>
-        {/* App bar */}
         <div style={{ background: C.navy, padding: "18px 18px 14px", borderBottom: `3px solid ${C.gold}` }}>
           <div style={{ fontFamily: SANS, fontSize: 10.5, letterSpacing: 1.5, color: C.goldSoft, textTransform: "uppercase" }}>Inspektorat Prov. Sulawesi Tengah</div>
           <div style={{ fontFamily: SERIF, fontSize: 22, color: "#fff", marginTop: 2 }}>SPIP Monitor</div>
         </div>
-
-        {/* Content */}
         <div style={{ flex: 1, padding: "16px 16px 90px", overflowY: "auto" }}>
           {tab === "ringkasan" && <Ringkasan opdList={opdList} />}
           {tab === "unsur" && <UnsurTab opdList={opdList} />}
           {tab === "opd" && <DataTab opdList={opdList} setOpdList={setOpdList} />}
           {tab === "impor" && <ImporTab setOpdList={setOpdList} />}
         </div>
-
-        {/* Bottom nav */}
         <div style={{ position: "sticky", bottom: 0, background: C.surface, borderTop: `1px solid ${C.line}`, display: "flex", padding: "8px 4px", boxShadow: "0 -4px 14px rgba(21,42,74,0.06)" }}>
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
             return (
-              <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
-                style={{ flex: 1, background: "none", border: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "6px 0", cursor: "pointer", color: active ? C.navy : C.slate }}
-              >
+              <button key={t.id} onClick={() => setTab(t.id)} style={{ flex: 1, background: "none", border: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "6px 0", cursor: "pointer", color: active ? C.navy : C.slate }}>
                 <Icon size={19} strokeWidth={active ? 2.4 : 1.8} />
                 <span style={{ fontFamily: SANS, fontSize: 9.5, fontWeight: active ? 700 : 500 }}>{t.label}</span>
               </button>
