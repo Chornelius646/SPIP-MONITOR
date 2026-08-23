@@ -211,7 +211,7 @@ function SubunsurRow({ sub, score, onAdjust }) {
         <div style={{ padding: "0 10px 12px" }}>
           <ScoreBar value={score} />
           <div style={{ fontFamily: SANS, fontSize: 11.5, color: C.slate, marginTop: 8 }}>
-            <b style={{ color: C.gold }}>IKU:</b> {sub.iku}
+            {sub.iku}
           </div>
           {gap && (
             <div style={{ marginTop: 10, background: C.dangerBg, border: `1px solid ${C.danger}33`, borderRadius: 8, padding: 10 }}>
